@@ -1,0 +1,48 @@
+model:
+  provider: custom
+  default: __MODEL__
+  base_url: __BRIDGE_MODEL_URL__
+  key_env: OPENAI_API_KEY
+agent:
+  max_turns: 6
+  disabled_toolsets: [terminal, file, web, browser, memory, skills, vision, image_gen, todo, tts, delegation, code_execution, cronjob, session_search, computer_use, clarify, kanban]
+platform_toolsets:
+  api_server: [earth_trends]
+  cli: [earth_trends]
+tools:
+  tool_search:
+    enabled: "off"
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+skills:
+  auto_load: false
+security:
+  allow_lazy_installs: false
+  redact_secrets: true
+auth:
+  adopt_external_logins: false
+gateway:
+  multiplex_profiles: false
+  api_server:
+    enabled: true
+    host: 0.0.0.0
+    port: 8642
+    model_name: hermes-agent
+    max_concurrent_runs: 1
+    history_tool_output_max_chars: 16000
+display:
+  interim_assistant_messages: false
+mcp_servers:
+  earth_trends:
+    command: /usr/local/bin/python
+    args: [/opt/earth-agent/mcp_backend.py]
+    env:
+      OPENAI_API_KEY: __INTERNAL_TOKEN__
+      EARTH_AGENT_BRIDGE_URL: __BRIDGE_URL__
+    timeout: 170
+    connect_timeout: 20
+    tools:
+      resources: false
+      prompts: false
+      include: [available_queries, query_nasa_backend]

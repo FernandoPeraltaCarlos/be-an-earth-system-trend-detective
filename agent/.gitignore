@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+config.yaml
+secrets/
+state/
+run/
+hermes-source/
+__pycache__/
+*.log
+*.tar
+*-eval.json

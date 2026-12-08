@@ -1,0 +1,18 @@
+FROM docker.io/library/python:3.14-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/hermes
+ARG HERMES_REVISION=d87e7536e042a9d0668e88d8762769db41018189
+RUN git init . && git remote add origin https://github.com/NousResearch/hermes-agent.git \
+    && git fetch --depth=1 origin "$HERMES_REVISION" \
+    && git checkout --detach FETCH_HEAD \
+    && test "$(git rev-parse HEAD)" = "$HERMES_REVISION" \
+    && rm -rf .git \
+    && chmod -R a+rX /opt/hermes \
+    && pip install --no-cache-dir -e ".[mcp]" \
+    && pip install --no-cache-dir aiohttp==3.14.3
+COPY mcp_backend.py test_runtime_imports.py /opt/earth-agent/
+RUN chmod -R a+rX /opt/earth-agent && python /opt/earth-agent/test_runtime_imports.py
+ENV HERMES_HOME=/state HOME=/state PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 1000:1000
+ENTRYPOINT ["hermes"]
+CMD ["gateway", "run"]

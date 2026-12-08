@@ -1,0 +1,8 @@
+FROM docker.io/library/python:3.14-slim
+RUN pip install --no-cache-dir jsonschema==4.23.0
+WORKDIR /opt/earth-agent
+COPY bridge.py operations.json settings.py agentctl.py test_policy.py test_settings.py ./
+COPY config.example.yaml SOUL.md ./
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 1000:1000
+CMD ["python", "bridge.py"]

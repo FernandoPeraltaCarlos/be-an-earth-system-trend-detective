@@ -67,10 +67,13 @@ are reported instead of silently replacing or inventing observations.
 | Statistics | SciPy and pyMannKendall for trend tests, uncertainty and scientific measures |
 | Geometry | Shapely and pyproj for polygon validation, spatial weighting and coordinates |
 | Deployment | Docker and Docker Compose; Nginx routes web/API through a single origin |
+| Optional agent | External Hermes runtime, MCP, a project-owned Python bridge and rootless Podman |
 | Verification | pytest, Node's test runner, TypeScript and jsdom; historical Playwright scripts are also retained |
 
 The assistant uses Next.js server routes and an authenticated Unix-socket bridge.
-Its separate agent core and model-provider credentials are not included here.
+Project-owned bridge, MCP tools and reproducible setup are included in
+[`agent/`](agent/README.md). Hermes is an external runtime dependency; each
+operator supplies their own model configuration and credentials.
 
 ## Run the complete application with Docker
 
@@ -165,13 +168,16 @@ validation scripts. Local providers continue to work without these settings.
 
 ### Conversational assistant
 
-The UI, server routes and tests are included. The agent core is a separate
-service and is not distributed in this repository. Without it, the assistant
-reports Offline while the rest of the application remains available.
+The UI, server routes, bridge, MCP tools and tests are included. Follow
+[`agent/README.md`](agent/README.md) to build the external Hermes runtime and
+configure your own compatible model provider and backend. Without that optional
+setup, the assistant reports Offline while the rest of the application remains
+available.
 
 To connect a compatible Unix-socket agent, set its private client token in
 `apps/web/.env.local` and use `docker-compose.chat.yml.example` with the complete
-Compose file. Supply the socket directory through `EARTH_AGENT_SOCKET_DIR`.
+Compose file. Supply the socket directory through `EARTH_AGENT_SOCKET_DIR` and
+optionally select the generated client file with `EARTH_AGENT_CLIENT_ENV_FILE`.
 See the [assistant contract and limitations](apps/web/CHATBOT.md).
 Never prefix private tokens with `NEXT_PUBLIC_` or pass them as build arguments.
 

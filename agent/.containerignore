@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+config.yaml
+secrets
+state
+run
+hermes-source
+__pycache__
+*.log
+*.tar

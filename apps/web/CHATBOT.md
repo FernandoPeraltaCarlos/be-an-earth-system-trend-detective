@@ -20,10 +20,13 @@ reports Offline and the rest of the application continues to work.
 `GET /api/chat/status` checks authenticated connectivity to the agent core; it
 does not make a model call or guarantee provider quota/availability.
 
-The public copy includes this UI and its proxy routes, but not the separate
-agent core or its credentials. By default the assistant reports Offline.
+The public copy includes the UI, proxy routes and project-specific agent bridge
+and MCP tools under [`agent/`](../../agent/README.md). Hermes is installed as an
+external runtime; no personal configuration or credentials are included.
+By default the assistant reports Offline.
 To connect a compatible core, use `docker-compose.chat.yml.example`: provide a
-private `apps/web/.env.local` and set `EARTH_AGENT_SOCKET_DIR` to the external
+private `apps/web/.env.local` (or select a generated client env file with
+`EARTH_AGENT_CLIENT_ENV_FILE`) and set `EARTH_AGENT_SOCKET_DIR` to the external
 socket directory. Only that directory is mounted read-only. The core still
 requires bearer authentication. No changes to the NASA API are needed.
 
