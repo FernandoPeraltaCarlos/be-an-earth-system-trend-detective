@@ -3,20 +3,22 @@
 NASA Space Apps Challenge 2026 — **Be An Earth System Trend Detective!**
 
 An interactive workspace for exploring precipitation and temperature observations
-across Mexico. Select a point, draw a rectangle or polygon, choose an INEGI
-region, compare A | B panels, and inspect time series, maps and statistical
-measures. The interface includes a landing page and a scientific workbench.
+and comparing Earth-system trends across regions. It combines bundled datasets
+for Mexico with optional Earth Engine precipitation access for other parts of
+the world, within the selected data product's coverage. Select a point, draw a
+rectangle or polygon, compare A | B panels, and inspect time series, maps and
+statistical measures. The interface includes a landing page and a scientific
+workbench.
 
 Live demo: https://be-an-earth-system-trend-detective.devstoremx.xyz/app
 
 ## Why this repository was created
 
-This independent public repository was created to share the project's source
-code and local scientific datasets without publishing private credentials,
-production configuration or the original repository's Git history. It starts
-with a new history rather than forking or mirroring the private development
-repository. The snapshot includes the deployed application, its optional chat
-interface and the mobile date-control fixes.
+This repository provides a public, reproducible home for Earth Trend Detective's
+source code, scientific methods and included datasets. It helps researchers,
+students and developers understand the implementation, run analyses locally,
+and adapt the project to additional regions and data sources. It includes the
+application, its optional chat interface and responsive controls.
 
 Only environment templates are included. Service-account files, access tokens,
 private environment files, server-specific deployment files, logs and backups
@@ -25,8 +27,12 @@ Giovanni and the external assistant core require separate optional setup.
 
 ## What the project does
 
-- Explore NASA IMERG precipitation and MERRA-2 temperature for Mexico.
-- Select points, editable rectangles/polygons, states and municipalities.
+- Explore NASA precipitation and temperature observations, with geographic
+  coverage determined by the selected provider and dataset.
+- Analyze regions beyond Mexico through the optional Earth Engine monthly
+  precipitation provider, within the product's available coverage.
+- Select points and editable rectangles/polygons, or use predefined INEGI
+  states and municipalities for Mexico.
 - Compare independent or shared A | B configurations and synchronized maps.
 - Display precipitation/temperature layers, time series and climographs.
 - Calculate exploratory trends, seasonal comparisons, rainfall/drought measures
@@ -37,6 +43,17 @@ Giovanni and the external assistant core require separate optional setup.
 The tool is exploratory: it does not establish causal relationships or attribute
 climate change. Product limitations, missing data and preliminary observations
 are reported instead of silently replacing or inventing observations.
+
+### Geographic coverage
+
+- **Bundled local datasets:** precipitation and temperature for Mexico, available
+  without credentials. The INEGI regional catalog also covers Mexico.
+- **Earth Engine:** optional monthly precipitation queries for points, rectangles
+  and polygons in other parts of the world where the selected NASA collection
+  provides observations. This requires a configured Earth Engine account and is
+  subject to the provider's date, area and request limits.
+- **Temperature in this snapshot:** uses the included MERRA-2 datasets for Mexico;
+  worldwide temperature data are not bundled.
 
 ## Technologies
 
@@ -107,9 +124,9 @@ http://localhost:8000/api/v1/health and http://localhost:8000/docs.
 
 ## Included scientific data
 
-The datasets and geographic boundaries occupy approximately 307 MB. NetCDF files
-and provenance manifests are preserved unchanged; there is no automatic data
-acquisition pipeline.
+The bundled datasets and geographic boundaries cover Mexico and occupy
+approximately 307 MB. NetCDF files and provenance manifests are preserved
+unchanged; there is no automatic acquisition pipeline for local datasets.
 
 - **Daily IMERG:** 2014-06-01 through 2026-11-13 at 0.1 degree resolution. Series
   and statistics stop at the last Final observation, 2025-09-30. Later IMERG Late
@@ -130,6 +147,11 @@ Map backgrounds use external Esri tiles and require an Internet connection.
 ## Optional integrations
 
 ### Earth Engine and Giovanni
+
+The Earth Engine provider queries `NASA/GPM_L3/IMERG_MONTHLY_V07` remotely rather
+than limiting selections to the bundled Mexico grid. Use a point, rectangle or
+polygon for locations beyond the INEGI catalog; actual availability depends on
+the collection's spatial and temporal coverage.
 
 Available API settings are listed in `apps/api/.env.example`. Copy it to the
 Git-ignored `apps/api/.env` for private configuration. Keep service-account files
@@ -186,6 +208,4 @@ are not part of this verification procedure.
 
 Commit only environment templates without real secrets. Keep service accounts,
 tokens, private `.env` files, sockets, logs and backups out of Git. Before
-publishing updates, review the selected files and scan both their contents and
-the Git history being pushed for secrets. This public repository is maintained
-independently; it does not automatically synchronize private Git history.
+publishing updates, review the selected files and scan the changes for secrets.
