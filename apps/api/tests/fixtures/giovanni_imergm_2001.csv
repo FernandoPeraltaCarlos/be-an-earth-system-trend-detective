@@ -1,0 +1,28 @@
+prod_name,GPM_3IMERGM.07
+doi,10.5067/GPM/IMERG/3B-MONTH/07
+param_short_name,/Grid/precipitation
+param_name,Merged satellite-gauge precipitation estimate - Final Run (recommended for general use)
+unit,mm/hr
+undef,-9999.9
+begin_time,2001-01-01 00:00:00
+end_time,2001-12-01 00:00:00
+lat,19.449999
+lon,-99.15
+lat_resolution,0.1
+lon_resolution,0.1
+mean,1.0517e-01
+Request_time,2026-11-14 22:43:45
+
+Timestamp (UTC),Data
+2001-01-01 00:00,0.009
+2001-02-01 00:00,0.016
+2001-03-01 00:00,0.025
+2001-04-01 00:00,0.072
+2001-05-01 00:00,0.109
+2001-06-01 00:00,0.248
+2001-07-01 00:00,0.232
+2001-08-01 00:00,0.224
+2001-09-01 00:00,0.248
+2001-10-01 00:00,0.057
+2001-11-01 00:00,0.01
+2001-12-01 00:00,0.012

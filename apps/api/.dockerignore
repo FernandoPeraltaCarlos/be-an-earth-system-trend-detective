@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv*
+__pycache__
+**/__pycache__
+.pytest_cache
+tests
+pytest.ini
+*.pyc
+.secrets
+**/*service-account*.json
+**/*credentials*.json
+**/*private-key*.json
+earth-trend-detective-*.json

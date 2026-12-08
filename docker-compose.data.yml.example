@@ -1,0 +1,15 @@
+# Optional external processed data, read-only. Copy to a local file and set
+# IMERG_PROCESSED_DIR to an absolute host path containing grid + zonal NetCDF.
+# docker compose -f docker-compose.yml -f docker-compose.data.yml up --build api
+services:
+  api:
+    environment:
+      DATA_DIR: /app/external-imerg
+      # Bundled manifest attests only the exact 13 daily grids + zonal_series.nc included.
+      # For a newer snapshot mount its verified manifest and change this path.
+      ZONAL_MANIFEST_FILE: /app/data/imerg/zonal_provenance.json
+    volumes:
+      - type: bind
+        source: ${IMERG_PROCESSED_DIR:?Set IMERG_PROCESSED_DIR to your processed data directory}
+        target: /app/external-imerg
+        read_only: true

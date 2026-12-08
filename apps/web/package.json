@@ -1,0 +1,47 @@
+{
+  "name": "earth-trend-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test tests/trend-form.spec.ts",
+    "test:integration": "E2E_REAL_API=1 playwright test tests/integration.spec.ts",
+    "test:unit": "node --experimental-strip-types --test tests/comparison.test.ts tests/measures.test.ts tests/chat.test.ts tests/chat-charts.test.ts tests/chat-chart-render.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.10.1",
+    "leaflet": "1.9.4",
+    "react-leaflet": "5.0.0",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "@geoman-io/leaflet-geoman-free": "2.20.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "jsdom": "27.0.1",
+    "typescript": "6.0.3",
+    "@types/leaflet": "1.9.22",
+    "@types/geojson": "7946.0.16"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.8"
+    }
+  }
+}

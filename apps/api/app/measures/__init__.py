@@ -1,0 +1,1 @@
+"""Self-guided precipitation measures."""

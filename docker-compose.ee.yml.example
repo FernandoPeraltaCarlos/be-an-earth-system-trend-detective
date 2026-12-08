@@ -1,0 +1,14 @@
+# Optional override, used ONLY after the host key path and EE_PROJECT_ID exist.
+# EE_CREDENTIALS_HOST_FILE="$HOME/.config/earth-trend/ee-service-account.json" \
+# docker compose -f docker-compose.yml -f docker-compose.ee.yml.example up --build api
+services:
+  api:
+    environment:
+      EE_CREDENTIALS_FILE: /run/secrets/earth-engine.json
+    volumes:
+      - type: bind
+        source: ${EE_CREDENTIALS_HOST_FILE:?Set the absolute path to the service-account JSON outside this repository}
+        target: /run/secrets/earth-engine.json
+        read_only: true
+        bind:
+          create_host_path: false

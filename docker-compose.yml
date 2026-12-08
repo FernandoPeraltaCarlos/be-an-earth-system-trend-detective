@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./apps/api/.env
+        required: false
+    environment:
+      PORT: "8000"
+    volumes:
+      - ./apps/api/tests:/app/tests:ro
+      - ./apps/api/pytest.ini:/app/pytest.ini:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=5)"
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

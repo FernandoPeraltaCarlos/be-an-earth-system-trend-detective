@@ -1,0 +1,17 @@
+# Optional compatible agent; credentials and socket remain outside Git.
+# Supply EARTH_AGENT_API_KEY in apps/web/.env.local and EARTH_AGENT_SOCKET_DIR
+# as an absolute host directory. Use alongside docker-compose.public.yml.
+services:
+  web:
+    env_file:
+      - path: ./apps/web/.env.local
+        required: true
+    environment:
+      EARTH_AGENT_SOCKET: /run/earth-agent/agent.sock
+    volumes:
+      - type: bind
+        source: ${EARTH_AGENT_SOCKET_DIR:?Set the absolute host directory containing agent.sock}
+        target: /run/earth-agent
+        read_only: true
+        bind:
+          create_host_path: false
